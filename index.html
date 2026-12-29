@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia do Baralho Cigano — Aprenda • Estude • Interprete</title>
+<meta name="description" content="Aplicativo educacional gratuito e offline sobre o Baralho Cigano Lenormand — Edição Amanhecer, com 40 cartas, curso completo, atividades, 780 combinações revisadas e o Professor Cigano. Baixe o APK para Android, sem anúncios.">
+<meta name="theme-color" content="#0a0508">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guia do Baralho Cigano">
+<meta property="og:description" content="Aprenda • Estude • Interprete. App gratuito e offline com as 40 cartas da Edição Amanhecer, 30 aulas, 7 atividades e 780 combinações revisadas. Baixe para Android, sem anúncios.">
+<meta property="og:locale" content="pt_BR">
+<style>
+  :root{
+    --preto:#0a0508;
+    --preto-2:#140a10;
+    --vinho:#4a0e18;
+    --vermelho:#c8102e;
+    --vermelho-vivo:#e01a3c;
+    --dourado:#c9a24b;
+    --dourado-claro:#e8cf8f;
+    --creme:#f5ead2;
+    --branco:#ffffff;
+    --cinza:#cbb9b0;
+    --serifada:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--preto);
+    color:var(--creme);
+    font-family:var(--sans);
+    line-height:1.65;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  /* céu estrelado + fumaça vermelha, só com CSS */
+  .ceu{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 45% at 8% 100%, rgba(200,16,46,.34), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 96% 92%, rgba(122,10,32,.40), transparent 65%),
+      radial-gradient(ellipse 45% 30% at 50% -8%, rgba(74,14,24,.55), transparent 70%),
+      linear-gradient(180deg,#070308 0%,var(--preto) 45%,#0d0509 100%);
+  }
+  .estrelas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.85}
+  .estrelas i{
+    position:absolute;border-radius:50%;background:#fff;
+    animation:brilho 3.6s ease-in-out infinite alternate;
+  }
+  @keyframes brilho{from{opacity:.25}to{opacity:.95}}
+  .lua{
+    position:absolute;top:26px;right:22px;width:44px;height:44px;z-index:2;
+    animation:pulso 5s ease-in-out infinite;
+  }
+  @keyframes pulso{0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px rgba(232,207,143,.35))}
+    50%{transform:scale(1.07);filter:drop-shadow(0 0 12px rgba(232,207,143,.75))}}
+  .moldura{max-width:880px;margin:0 auto;padding:20px 16px 8px;position:relative}
+  header.capa{
+    position:relative;text-align:center;
+    border:1px solid rgba(201,162,75,.65);border-radius:22px;
+    padding:44px 20px 40px;margin-top:14px;
+    background:linear-gradient(180deg,rgba(20,10,16,.72),rgba(10,5,8,.88));
+    box-shadow:0 0 0 4px rgba(201,162,75,.08),0 24px 60px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+  header.capa::before,header.capa::after{
+    content:"✦";position:absolute;color:var(--dourado);font-size:15px;opacity:.9;
+  }
+  header.capa::before{top:12px;left:16px}
+  header.capa::after{top:12px;right:16px}
+  .fumaca{
+    position:absolute;left:-70px;right:-70px;bottom:-90px;height:190px;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 100% at 18% 100%,rgba(200,16,46,.42),transparent 70%),
+      radial-gradient(ellipse 55% 100% at 84% 100%,rgba(122,10,32,.5),transparent 70%);
+    filter:blur(6px);
+  }
+  /* leque de cartas em CSS */
+  .leque{position:relative;height:132px;margin:2px auto 6px;width:230px;animation:balanco 6s ease-in-out infinite}
+  @keyframes balanco{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+  .carta{
+    position:absolute;left:50%;bottom:0;width:74px;height:112px;margin-left:-37px;
+    background:linear-gradient(165deg,#1c1016,#0a0508 70%);
+    border:1.6px solid var(--dourado);border-radius:9px;
+    transform-origin:50% 108%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--dourado-claro);font-size:21px;
+    box-shadow:0 10px 22px rgba(0,0,0,.6);
+  }
+  .carta:nth-child(1){transform:rotate(-34deg)}
+  .carta:nth-child(2){transform:rotate(-17deg)}
+  .carta:nth-child(3){transform:rotate(0deg);z-index:2}
+  .carta:nth-child(4){transform:rotate(17deg)}
+  .carta:nth-child(5){transform:rotate(34deg)}
+  .carta .espadas{color:var(--vermelho-vivo);font-size:38px;line-height:1;text-shadow:0 0 14px rgba(224,26,60,.55)}
+  h1{
+    font-family:var(--serifada);font-weight:700;
+    font-size:clamp(2.15rem,8.5vw,3.6rem);line-height:1.12;
+    color:var(--creme);letter-spacing:.01em;
+    text-shadow:0 2px 22px rgba(201,162,75,.25);
+  }
+  h1 .dourado{color:var(--dourado-claro)}
+  .subtitulo{
+    font-family:var(--serifada);font-style:italic;
+    color:var(--dourado);font-size:clamp(1rem,4vw,1.25rem);
+    letter-spacing:.14em;margin-top:10px;
+  }
+  .chamada{max-width:560px;margin:22px auto 0;color:var(--cinza);font-size:1.02rem}
+  .chamada strong{color:var(--creme)}
+  .baixar{margin-top:30px;position:relative;z-index:2}
+  .botao{
+    display:inline-block;text-decoration:none;
+    background:linear-gradient(180deg,var(--vermelho-vivo),var(--vermelho));
+    color:var(--branco);font-weight:700;font-size:1.12rem;
+    padding:17px 38px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 12px 32px rgba(200,16,46,.45),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .botao:hover,.botao:focus-visible{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 40px rgba(200,16,46,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+  .botao:active{transform:scale(.98)}
+  .detalhes{margin-top:14px;color:var(--cinza);font-size:.92rem}
+  .detalhes b{color:var(--dourado-claro);font-weight:600}
+  .selos{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px;position:relative;z-index:2}
+  .selo{
+    border:1px solid rgba(201,162,75,.55);color:var(--dourado-claro);
+    border-radius:999px;padding:5px 14px;font-size:.85rem;letter-spacing:.03em;
+    background:rgba(10,5,8,.55);
+  }
+  .rosas{font-size:1.15rem;letter-spacing:.55em;margin-top:24px;position:relative;z-index:2}
+  section{margin-top:30px}
+  .cartao{
+    border:1px solid rgba(201,162,75,.4);border-radius:18px;
+    background:linear-gradient(180deg,rgba(20,10,16,.78),rgba(10,5,8,.9));
+    padding:28px 22px;
+  }
+  h2{
+    font-family:var(--serifada);color:var(--dourado-claro);
+    font-size:clamp(1.45rem,5.5vw,1.9rem);line-height:1.2;margin-bottom:6px;
+  }
+  h2::after{content:"";display:block;width:64px;height:2px;margin-top:10px;
+    background:linear-gradient(90deg,var(--vermelho),var(--dourado));border-radius:2px}
+  .intro{color:var(--cinza);margin:12px 0 20px}
+  .grade{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.grade{grid-template-columns:1fr 1fr}}
+  .item{
+    border:1px solid rgba(201,162,75,.28);border-radius:14px;
+    padding:17px 16px;background:rgba(255,255,255,.025);
+  }
+  .item .icone{font-size:1.5rem;line-height:1}
+  .item h3{font-family:var(--serifada);color:var(--creme);font-size:1.12rem;margin:9px 0 5px}
+  .item p{color:var(--cinza);font-size:.95rem}
+  .item p b{color:var(--dourado-claro);font-weight:600}
+  ol.passos{list-style:none;counter-reset:passo;margin-top:16px;display:grid;gap:14px}
+  ol.passos li{
+    counter-increment:passo;position:relative;
+    padding:15px 16px 15px 62px;border-radius:14px;
+    border:1px solid rgba(201,162,75,.28);background:rgba(255,255,255,.025);
+    color:var(--cinza);
+  }
+  ol.passos li::before{
+    content:counter(passo);position:absolute;left:15px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serifada);font-weight:700;color:var(--preto);
+    background:radial-gradient(circle at 35% 30%,var(--dourado-claro),var(--dourado));
+    box-shadow:0 4px 14px rgba(201,162,75,.4);
+  }
+  ol.passos b{color:var(--creme)}
+  .aviso{
+    margin-top:16px;border-left:3px solid var(--vermelho);
+    background:rgba(200,16,46,.08);border-radius:0 12px 12px 0;
+    padding:14px 16px;color:var(--cinza);font-size:.95rem;
+  }
+  .aviso b{color:var(--creme)}
+  .honesto p{color:var(--cinza);margin-top:12px;font-size:.96rem}
+  .honesto p b{color:var(--creme)}
+  .cta-final{text-align:center;padding:34px 22px}
+  .cta-final p{color:var(--cinza);max-width:520px;margin:10px auto 24px}
+  footer{
+    text-align:center;padding:34px 16px 42px;color:var(--cinza);font-size:.92rem;
+  }
+  footer .nome{font-family:var(--serifada);color:var(--dourado-claro);font-size:1.08rem}
+  footer .frase{font-style:italic;margin-top:8px;color:#a68f83}
+  /* entrada suave */
+  .surge{opacity:0;transform:translateY(22px);animation:surgir .9s ease forwards}
+  .surge.d1{animation-delay:.12s}.surge.d2{animation-delay:.24s}.surge.d3{animation-delay:.36s}
+  @keyframes surgir{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .surge{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="ceu" aria-hidden="true"></div>
+<div class="estrelas" id="estrelas" aria-hidden="true"></div>
+
+<div class="moldura">
+  <svg class="lua" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M68 8 A42 42 0 1 0 68 92 A34 34 0 1 1 68 8 Z" fill="#e8cf8f"/>
+  </svg>
+
+  <header class="capa">
+    <div class="fumaca" aria-hidden="true"></div>
+    <div class="leque surge" aria-hidden="true">
+      <div class="carta">☾</div>
+      <div class="carta">✦</div>
+      <div class="carta"><span class="espadas">♠</span></div>
+      <div class="carta">✦</div>
+      <div class="carta">☾</div>
+    </div>
+    <h1 class="surge d1">Guia do<br><span class="dourado">Baralho Cigano</span></h1>
+    <p class="subtitulo surge d2">Aprenda • Estude • Interprete</p>
+    <p class="chamada surge d2">Um aplicativo educacional para estudar o <strong>Baralho Cigano Lenormand — Edição Amanhecer</strong>, do básico ao avançado, no seu ritmo e com autonomia de interpretação.</p>
+    <div class="baixar surge d3">
+      <a class="botao" href="https://github.com/guiadobaralhociganobyduda/guia-do-baralho-cigano/releases/download/v1.0.5/Guia-do-Baralho-Cigano.apk" download>⬇ Baixar o aplicativo</a>
+      <p class="detalhes"><b>Versão 1.0.5</b> · Android · cerca de <b>70 MB</b> · funciona <b>offline</b></p>
+    </div>
+    <div class="selos surge d3" aria-label="Características do aplicativo">
+      <span class="selo">Gratuito</span>
+      <span class="selo">Sem anúncios</span>
+      <span class="selo">Funciona offline</span>
+      <span class="selo">Sem conta online</span>
+    </div>
+    <p class="rosas" aria-hidden="true">🌹🌹🌹</p>
+  </header>
+
+  <section class="cartao" aria-labelledby="titulo-conteudo">
+    <h2 id="titulo-conteudo">O que tem no app</h2>
+    <p class="intro">Tudo o que você precisa para aprender de verdade, dentro do aplicativo e sem depender de internet:</p>
+    <div class="grade">
+      <div class="item">
+        <div class="icone" aria-hidden="true">🃏</div>
+        <h3>40 cartas da Edição Amanhecer</h3>
+        <p>Enciclopédia completa das <b>40 cartas</b> — as 36 tradicionais e as extras Tempo, Riacho, Tesouro e Fogueira — com significados, palavras-chave, conselhos e exemplos.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">📚</div>
+        <h3>Curso com 30 aulas</h3>
+        <p><b>6 módulos</b>, da introdução à interpretação avançada, passando por combinações e métodos de tiragem, incluindo a Mesa Real.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">🎯</div>
+        <h3>7 atividades de prática</h3>
+        <p>Memorização, associação, complete o significado, combinações, identifique a carta, situações práticas e desafio de memória — com pontuação e explicação a cada resposta.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">🔗</div>
+        <h3>780 combinações revisadas</h3>
+        <p><b>Todos os pares possíveis</b> das 40 cartas, cada um com interpretação geral, amor e trabalho, em uma biblioteca pesquisável.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">🔮</div>
+        <h3>Simulador de tiragens</h3>
+        <p>Tiragens de 1, 3 e 5 cartas e <b>Mesa Real</b> para treinar, com espaço para escrever a sua própria interpretação e comparar.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">🎩</div>
+        <h3>Professor Cigano</h3>
+        <p>Um assistente de estudos que responde <b>somente a partir do conteúdo do app</b> — sem fontes externas e sem inventar significados.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">⭐</div>
+        <h3>Progresso, favoritos e anotações</h3>
+        <p>Acompanhe cartas estudadas, aulas concluídas, sequência de dias e conquistas. Favorite e anote o que quiser, salvo no seu aparelho.</p>
+      </div>
+      <div class="item">
+        <div class="icone" aria-hidden="true">💜</div>
+        <h3>Gratuito, offline e sem anúncios</h3>
+        <p>Sem assinaturas, sem planos premium e sem bloqueios pagos. O perfil fica <b>somente no seu celular</b> — não há conta online nem sincronização.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cartao" aria-labelledby="titulo-instalar">
+    <h2 id="titulo-instalar">Como instalar</h2>
+    <ol class="passos">
+      <li>Toque em <b>“Baixar o aplicativo”</b> aqui nesta página e aguarde o download terminar.</li>
+      <li>Abra o arquivo baixado. O Android vai avisar que ele vem de uma fonte fora da Play Store — <b>isso é normal</b>, porque o app ainda não está publicado lá. Toque em <b>permitir / instalar mesmo assim</b>.</li>
+      <li>Toque em <b>Instalar</b> e aguarde alguns segundos.</li>
+      <li>Pronto: o ícone do <b>Guia do Baralho Cigano</b> aparece na sua tela inicial, como qualquer outro aplicativo. Depois de instalado, ele funciona até em modo avião.</li>
+    </ol>
+    <p class="aviso"><b>Requisitos:</b> celular Android com cerca de 70 MB livres. Nenhuma conta é necessária para estudar — você pode entrar como convidada ou criar um perfil local no aparelho.</p>
+  </section>
+
+  <section class="cartao honesto" aria-labelledby="titulo-avisos">
+    <h2 id="titulo-avisos">Antes de começar, com honestidade</h2>
+    <p>As interpretações do Guia são conteúdo <b>cultural, simbólico e espiritual de estudo</b>. Elas não são previsões garantidas e não substituem aconselhamento médico, psicológico, jurídico ou financeiro.</p>
+    <p>As cartas extras da Edição Amanhecer — <b>37 Tempo, 38 Riacho, 39 Tesouro e 40 Fogueira</b> — estão com interpretação didática ainda a confirmar com o material da edição, e isso está marcado dentro do aplicativo.</p>
+    <p>As faces das cartas usam <b>arte simbólica própria do aplicativo</b>, criada para estudo, e não reproduzem a arte protegida da edição.</p>
+  </section>
+
+  <section class="cartao cta-final" aria-labelledby="titulo-baixar">
+    <h2 id="titulo-baixar" style="text-align:center">Comece sua jornada</h2>
+    <p>Baixe gratuitamente, instale no seu Android e estude onde estiver — com ou sem internet.</p>
+    <a class="botao" href="https://github.com/guiadobaralhociganobyduda/guia-do-baralho-cigano/releases/download/v1.0.5/Guia-do-Baralho-Cigano.apk" download>⬇ Baixar o Guia do Baralho Cigano</a>
+    <p class="detalhes"><b>Versão 1.0.5</b> · Android · cerca de <b>70 MB</b> · offline</p>
+  </section>
+</div>
+
+<footer>
+  <p class="nome">Guia do Baralho Cigano</p>
+  <p>Gratuito, sem anúncios · Aprenda • Estude • Interprete</p>
+  <p class="frase">Desvende os mistérios do Baralho Cigano e descubra o poder do conhecimento. 🌹</p>
+</footer>
+
+<script>
+  // Estrelas geradas localmente, sem rastreadores nem pedidos externos.
+  (function () {
+    var caixa = document.getElementById('estrelas');
+    if (!caixa) return;
+    var total = 90;
+    for (var i = 0; i < total; i++) {
+      var e = document.createElement('i');
+      var tamanho = (Math.random() * 1.8 + 0.7).toFixed(1);
+      e.style.width = tamanho + 'px';
+      e.style.height = tamanho + 'px';
+      e.style.left = (Math.random() * 100).toFixed(2) + '%';
+      e.style.top = (Math.random() * 100).toFixed(2) + '%';
+      e.style.animationDelay = (Math.random() * 3.6).toFixed(2) + 's';
+      caixa.appendChild(e);
+    }
+  })();
+</script>
+</body>
+</html>
